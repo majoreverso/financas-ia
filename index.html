@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f7a5a">
+  <title>Finanças IA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ================= TELA DE ENTRADA ================= -->
+  <section id="welcome" class="welcome" hidden>
+    <div class="welcome-box">
+      <div class="logo">💚</div>
+      <h1>Finanças IA</h1>
+      <p class="muted">Seus gastos e as contas da casa, lançados por texto ou foto.<br>Os dados ficam nas suas Planilhas Google.</p>
+      <button id="btn-login" class="btn primary block">Entrar com Google</button>
+      <button id="btn-demo" class="btn secondary block">Experimentar sem login (demonstração)</button>
+      <p id="welcome-msg" class="small muted"></p>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div id="shell" hidden>
+    <header class="topbar">
+      <div class="scope" role="tablist" aria-label="Ver">
+        <button role="tab" data-scope="pessoal" class="on">👤 Minhas</button>
+        <button role="tab" data-scope="casa">🏠 Casa</button>
+      </div>
+      <button id="sync-chip" class="chip" title="Sincronização">…</button>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" hidden></div>
+
+      <!-- ===== PAINEL ===== -->
+      <section id="tab-painel" class="tab active viz-root">
+        <div id="inbox" hidden>
+          <h2 class="section-title">📥 Caixa de entrada</h2>
+          <div id="inbox-list"></div>
+        </div>
+
+        <div class="row filters">
+          <select id="dash-year" aria-label="Ano"></select>
+          <select id="dash-month" aria-label="Mês"></select>
+        </div>
+
+        <!-- Pessoal -->
+        <div id="dash-pessoal">
+          <div id="dash-mood" class="mood"></div>
+          <div id="dash-kpis" class="kpis"></div>
+          <div class="card">
+            <h3>Fluxo do ano <span class="muted small">· receitas e despesas por mês</span></h3>
+            <div class="legend"><span><i class="sw s1"></i>Receitas</span><span><i class="sw s2"></i>Despesas</span></div>
+            <div id="chart-months" class="chart-months"></div>
+          </div>
+          <div class="card">
+            <h3>Metas do mês</h3>
+            <div id="chart-goals"></div>
+          </div>
+          <div class="card">
+            <h3>Para onde vai o dinheiro <span class="muted small">· no ano</span></h3>
+            <div id="chart-cats"></div>
+          </div>
+          <div class="card">
+            <h3>Como você paga <span class="muted small">· no ano</span></h3>
+            <div id="chart-pay"></div>
+          </div>
+          <p id="tip" class="tip muted small"></p>
+        </div>
+
+        <!-- Casa -->
+        <div id="dash-casa" hidden>
+          <div id="casa-empty" class="card" hidden>
+            <h3>🏠 Contas da casa</h3>
+            <p class="small muted">Divida as contas com quem mora com você. Um cria a Casa e convida o outro pelo e-mail; o outro toca em "Entrar numa Casa".</p>
+            <div class="row">
+              <button id="btn-create-casa" class="btn primary grow">Criar Casa</button>
+              <button id="btn-join-casa" class="btn secondary grow">Entrar numa Casa</button>
+            </div>
+          </div>
+          <div id="casa-content">
+            <div id="casa-balance" class="card balance"></div>
+            <div id="casa-kpis" class="kpis"></div>
+            <div class="card">
+              <h3>Contas fixas do mês</h3>
+              <ul id="fixas-mes" class="fixas"></ul>
+              <button id="btn-new-fixa" class="link">+ cadastrar conta fixa</button>
+            </div>
+            <div class="card">
+              <h3>Gastos da casa por mês</h3>
+              <div class="legend"><span><i class="sw s2"></i>Total da casa</span><span><i class="sw s1"></i>Sua parte</span></div>
+              <div id="chart-casa-months" class="chart-months"></div>
+            </div>
+            <div class="card">
+              <h3>Por categoria <span class="muted small">· no mês</span></h3>
+              <div id="chart-casa-cats"></div>
+            </div>
+          </div>
+        </div>
+        <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+      </section>
+
+      <!-- ===== EXTRATO ===== -->
+      <section id="tab-extrato" class="tab">
+        <div class="row filters">
+          <select id="ext-year" aria-label="Ano"></select>
+          <select id="ext-month" aria-label="Mês"></select>
+          <input id="ext-search" type="search" placeholder="buscar…" class="grow" aria-label="Buscar">
+        </div>
+        <div id="ext-totals" class="kpis small-kpis"></div>
+        <ul id="ext-list" class="tx-list"></ul>
+      </section>
+
+      <!-- ===== AJUSTES ===== -->
+      <section id="tab-ajustes" class="tab">
+        <div class="card">
+          <h3>👤 Conta</h3>
+          <p id="acc-info" class="small"></p>
+          <div class="row">
+            <a id="lnk-sheet-p" class="btn secondary grow" target="_blank" rel="noopener">📄 Minha planilha</a>
+            <a id="lnk-sheet-c" class="btn secondary grow" target="_blank" rel="noopener">📄 Planilha da Casa</a>
+          </div>
+          <button id="btn-logout" class="link">sair desta conta</button>
+        </div>
+
+        <div class="card" id="card-casa">
+          <h3>🏠 Casa</h3>
+          <ul id="members" class="members"></ul>
+          <label class="label" for="invite-email">Convidar por e-mail (conta Google)</label>
+          <div class="row" style="margin-top:0">
+            <input id="invite-email" type="email" placeholder="nome@exemplo.com" class="grow">
+            <button id="btn-invite" class="btn secondary">Convidar</button>
+          </div>
+          <label class="label">Categorias da casa</label>
+          <ul id="casa-cats" class="chips-list"></ul>
+          <div class="row">
+            <input id="new-casa-cat" placeholder="nova categoria" class="grow" aria-label="Nova categoria da casa">
+            <button id="btn-new-casa-cat" class="btn secondary">Adicionar</button>
+          </div>
+          <label class="label">Contas fixas</label>
+          <ul id="fixas-all" class="fixas"></ul>
+        </div>
+
+        <div class="card">
+          <h3>🧠 Cérebro (no notebook)</h3>
+          <p id="brain-status" class="small"></p>
+          <label class="label" for="set-brain">Quem interpreta texto e fotos</label>
+          <select id="set-brain">
+            <option value="auto">Automático: Claude com internet, IA local sem</option>
+            <option value="claude">Sempre Claude</option>
+            <option value="local">Sempre IA local (mais lenta)</option>
+          </select>
+          <label class="label" for="set-model">Modelo do Claude</label>
+          <select id="set-model">
+            <option value="haiku">Haiku: rápido, gasta menos do seu limite</option>
+            <option value="sonnet">Sonnet: mais preciso</option>
+            <option value="opus">Opus: o mais capaz</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>🎯 Metas pessoais</h3>
+          <label class="label" for="set-savings">Quanto quero guardar no ano (R$)</label>
+          <input id="set-savings" type="number" min="0" step="100" inputmode="decimal">
+          <label class="label" for="set-alert">Avisar quando a categoria chegar a (% da meta)</label>
+          <input id="set-alert" type="number" min="10" max="100" step="5" inputmode="numeric">
+          <label class="label">Categorias e meta mensal</label>
+          <ul id="cat-list" class="cat-list"></ul>
+          <div class="row">
+            <input id="new-cat-name" placeholder="nova categoria" class="grow" aria-label="Nome da nova categoria">
+            <select id="new-cat-type" aria-label="Tipo"><option>Despesa</option><option>Receita</option></select>
+            <button id="btn-new-cat" class="btn secondary">Adicionar</button>
+          </div>
+          <label class="label" for="set-payments">Formas de pagamento (uma por linha)</label>
+          <textarea id="set-payments" rows="4"></textarea>
+          <button id="btn-save-settings" class="btn primary block">Salvar</button>
+        </div>
+      </section>
+    </main>
+
+    <button id="fab" class="fab" aria-label="Novo lançamento">＋</button>
+
+    <nav class="bottomnav" role="tablist">
+      <button role="tab" data-tab="painel" class="active">📊<span>Painel</span></button>
+      <button role="tab" data-tab="extrato">🧾<span>Extrato</span></button>
+      <button role="tab" data-tab="ajustes">⚙️<span>Ajustes</span></button>
+    </nav>
+  </div>
+
+  <!-- ================= NOVO LANÇAMENTO ================= -->
+  <dialog id="new-dialog" class="sheet">
+    <div class="sheet-head">
+      <h3>Novo lançamento</h3>
+      <button class="link" data-close aria-label="Fechar">✕</button>
+    </div>
+    <div class="seg wide" role="group" aria-label="Onde lançar">
+      <button type="button" data-dest="pessoal" class="on">👤 Minhas</button>
+      <button type="button" data-dest="casa">🏠 Casa (dividir)</button>
+    </div>
+    <label for="ai-text" class="label">Conte o que aconteceu ou mande uma foto</label>
+    <textarea id="ai-text" rows="3" placeholder="ex.: gastei 45,90 no mercado no pix ontem"></textarea>
+    <div id="photo-preview" class="photo-preview" hidden>
+      <img alt="Foto anexada">
+      <button type="button" class="link" id="photo-remove">remover foto</button>
+    </div>
+    <div class="row">
+      <label class="btn secondary" for="in-camera">📷 Foto</label>
+      <input id="in-camera" type="file" accept="image/*" capture="environment" hidden>
+      <label class="btn secondary" for="in-gallery">🖼️ Galeria</label>
+      <input id="in-gallery" type="file" accept="image/*" hidden>
+      <button id="btn-ai" class="btn primary grow">✨ Interpretar</button>
+    </div>
+    <p id="ai-status" class="small muted" aria-live="polite"></p>
+    <p class="center"><button id="btn-manual" class="link">ou preencher manualmente</button></p>
+    <div id="drafts"></div>
+    <div id="drafts-actions" class="row" hidden>
+      <button id="btn-add-draft" class="btn secondary">+ Linha</button>
+      <button id="btn-save-drafts" class="btn primary grow">✅ Confirmar e salvar</button>
+    </div>
+  </dialog>
+
+  <dialog id="edit-dialog" class="sheet"><form method="dialog" id="edit-form"></form></dialog>
+  <dialog id="fixa-dialog" class="sheet"><form method="dialog" id="fixa-form"></form></dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
