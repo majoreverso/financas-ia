@@ -1,0 +1,6 @@
+.omc/
+*.xlsx
+*.apk
+*.keystore
+key.properties
+google_client.json
