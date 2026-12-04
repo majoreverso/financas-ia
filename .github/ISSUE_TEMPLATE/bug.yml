@@ -1,0 +1,54 @@
+name: Relatar um problema
+description: Algo não funciona como deveria no Finanças IA.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o Finanças IA!
+        **Não cole** valores financeiros reais, e-mails, nomes, links de planilhas, chaves ou capturas com dados pessoais.
+        Use valores de exemplo (ex.: R$ 12,34).
+  - type: dropdown
+    id: plataforma
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - Android (app nativo)
+        - Windows (programa)
+        - Navegador (versão web)
+        - Outro / não sei
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app
+      description: Veja em Ajustes (ex.: 1.2.0). Na versão web, informe o navegador.
+      placeholder: "1.2.0"
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema com suas palavras.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir a tela ...
+        2. Tocar em ...
+        3. Ver o erro ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+  - type: textarea
+    id: extra
+    attributes:
+      label: Mensagem de erro ou captura de tela
+      description: Confira se não aparece nenhum dado pessoal antes de anexar.

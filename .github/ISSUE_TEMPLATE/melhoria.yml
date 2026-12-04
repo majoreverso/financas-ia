@@ -1,0 +1,40 @@
+name: Sugerir uma melhoria
+description: Ideia de recurso novo ou de como deixar o app mais fácil de usar.
+title: "[Melhoria] "
+labels: ["melhoria"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Conte o que você gostaria de fazer no Finanças IA. Antes, veja se a ideia já está nas
+        [issues abertas](https://github.com/majoreverso/financas-ia/issues) ou nas
+        [milestones](https://github.com/majoreverso/financas-ia/milestones).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde?
+      multiple: true
+      options:
+        - Android
+        - Windows
+        - Navegador (versão web)
+        - IA / Caixa de entrada
+        - Planilha da Casa
+        - Outro
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual necessidade isso resolve?
+      placeholder: "Hoje eu preciso ... e seria mais fácil se ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como você imagina que funcione?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que você já tentou

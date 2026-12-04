@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Abrir o Finanças IA no navegador
+    url: https://majoreverso.github.io/financas-ia/
+    about: Versão web do app.
+  - name: Política de privacidade
+    url: https://majoreverso.github.io/financas-ia/privacidade.html
+    about: Como o app usa os seus dados.
+  - name: Baixar a versão mais recente
+    url: https://github.com/majoreverso/financas-ia/releases/latest
+    about: APK para Android e programa para Windows.
