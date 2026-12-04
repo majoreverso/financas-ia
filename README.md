@@ -1,94 +1,129 @@
+<div align="center">
+
+<img src="icon-512.png" alt="Ícone do Finanças IA" width="112" height="112">
+
 # Finanças IA
 
-Controle financeiro pessoal e da casa. Você lança gastos digitando do seu jeito ("almocei 32,50 no pix") e uma IA
-separa valor, data, categoria e forma de pagamento para você só conferir e salvar.
+**Controle financeiro pessoal e da casa: escreva o gasto do seu jeito e a IA organiza para você só conferir.**
 
-Os dados ficam **numa planilha do Google no seu próprio Drive**. Não há servidor nem banco de dados de terceiros.
+[![Última versão](https://img.shields.io/github/v/release/majoreverso/financas-ia?label=vers%C3%A3o&color=0f7a5a)](https://github.com/majoreverso/financas-ia/releases/latest)
+[![Abrir no navegador](https://img.shields.io/badge/abrir-no%20navegador-0f7a5a?logo=googlechrome&logoColor=white)](https://majoreverso.github.io/financas-ia/)
+[![Issues abertas](https://img.shields.io/github/issues/majoreverso/financas-ia?label=issues)](https://github.com/majoreverso/financas-ia/issues)
+[![Último commit](https://img.shields.io/github/last-commit/majoreverso/financas-ia?label=atualizado)](https://github.com/majoreverso/financas-ia/commits/main)
 
-- **Android:** app nativo (APK)
-- **Windows:** programa nativo
-- **Navegador:** versão web em https://majoreverso.github.io/financas-ia/
+![Android](https://img.shields.io/badge/Android-app%20nativo-3DDC84?logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-programa-0078D6?logo=windows&logoColor=white)
+![PWA](https://img.shields.io/badge/Web-PWA-5A0FC8?logo=pwa&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/dados-Google%20Planilhas-34A853?logo=googlesheets&logoColor=white)
+
+[**Baixar**](https://github.com/majoreverso/financas-ia/releases/latest) ·
+[**Usar no navegador**](https://majoreverso.github.io/financas-ia/) ·
+[Novidades](CHANGELOG.md) ·
+[Roadmap](#roadmap) ·
+[Privacidade](https://majoreverso.github.io/financas-ia/privacidade.html)
+
+</div>
+
+---
+
+Você digita *"almocei 32,50 no pix"* e o app separa **valor, data, categoria e forma de pagamento**. Os dados ficam
+numa **planilha do Google no seu próprio Drive**: sem servidor e sem banco de dados de terceiros. Nada é lançado sem a
+sua confirmação.
 
 > Projeto de uso pessoal e familiar, em desenvolvimento ativo. Veja o que mudou em cada versão no [CHANGELOG](CHANGELOG.md).
 
----
+## Sumário
 
-## Como funciona
+- [Funcionalidades](#funcionalidades)
+- [Como usar](#como-usar)
+- [Como funciona](#como-funciona)
+- [Guia rápido das telas](#guia-rápido-das-telas)
+- [Roadmap](#roadmap)
+- [Como acompanhar e contribuir](#como-acompanhar-e-contribuir)
+- [Privacidade](#privacidade)
 
-```
- Celular (APK)   Windows   Navegador          Muse / outros apps
-        \           |          /                      |
-         \          |         /                       |
-          v         v        v                        v
-     ┌───────────────────────────────────────────────────────┐
-     │ Planilha "Finanças IA — Pessoal" (no seu Google Drive) │
-     │   Lançamentos · Categorias · Config · Caixa            │
-     └───────────────────────────────────────────────────────┘
-                              ^
-                              |  lê os pedidos da aba "Caixa",
-                              |  interpreta com IA e devolve rascunhos
-                     Processador de IA (opcional)
-```
+## Funcionalidades
 
-1. Todos os apps leem e gravam **na mesma planilha**. Por isso o celular e o computador ficam sempre iguais.
-2. Lançamentos feitos **à mão** são gravados na hora, sem IA.
-3. Pedidos para a IA (texto livre, mensagens de outros apps) entram na aba **Caixa**. Um processador lê, interpreta
-   e devolve rascunhos. O lançamento aparece na **Caixa de entrada** do app para você confirmar, editar ou descartar.
-4. Nada é lançado sem a sua confirmação.
+| | Recurso | Android / Windows | Navegador |
+|---|---|:---:|:---:|
+| ✍️ | **Lançar por texto com IA** — escreva do seu jeito e confira o que a IA entendeu | ✅ | ✅ |
+| 🧾 | **Lançar à mão** — tipo, valor, data, descrição, categoria e forma de pagamento | ✅ | ✅ |
+| 📥 | **Caixa de entrada** — pedidos da IA e de outros apps esperando você confirmar, editar ou descartar | ✅ | ✅ |
+| 📊 | **Painel** — entradas, saídas e saldo do mês, gastos por categoria | ✅ | ✅ |
+| 📜 | **Extrato** — todos os lançamentos; toque para editar ou excluir | ✅ | ✅ |
+| 🔔 | **Notificações dos bancos** — compras, Pix e transferências viram lançamentos para conferir | Android | — |
+| 🔁 | **Filtro de repetidos** — a mesma compra vinda de vários caminhos entra uma vez só | ✅ | — |
+| 🔑 | **IA por chave de API** (Google Gemini ou OpenRouter), sem depender do computador ligado | ✅ | — |
+| ⬆️ | **Atualização automática** — avisa quando há versão nova e instala | ✅ | — |
+| 📷 | **Lançar por foto** de recibo e pelo "Compartilhar" do celular | [em breve](https://github.com/majoreverso/financas-ia/issues/37) | ✅ |
+| 🎯 | **Metas** mensais por categoria e meta de economia do ano | [em breve](https://github.com/majoreverso/financas-ia/issues/38) | ✅ |
+| 🏠 | **Planilha da Casa** compartilhada: divisão de contas, contas fixas e acertos entre moradores | [em breve](https://github.com/majoreverso/financas-ia/issues/35) | ✅ |
+| 🔗 | **Integração com outros apps** (assistentes, automações) pela aba *Caixa* da planilha | ✅ | ✅ |
 
-### Permissões que o app pede ao Google
+## Como usar
 
-| Permissão | Para quê |
-|---|---|
-| `drive.file` | Criar e editar **somente** as planilhas que o próprio app criou ou que você abriu nele. O app **não** vê os outros arquivos do seu Drive. |
-| E-mail e perfil | Mostrar quem fez cada lançamento (útil na planilha compartilhada da casa). |
+Os instaladores ficam na página de **[Releases](https://github.com/majoreverso/financas-ia/releases/latest)**.
 
-Política de privacidade: https://majoreverso.github.io/financas-ia/privacidade.html
+<details open>
+<summary><b>🤖 Android</b></summary>
 
----
-
-## Instalar
-
-Os arquivos ficam na página de **[Releases](https://github.com/majoreverso/financas-ia/releases/latest)**.
-
-### Android
 1. No celular, abra a página de Releases e baixe `financas-ia.apk`.
 2. Ao abrir o arquivo, permita **instalar apps desta fonte**.
 3. O Play Protect pode avisar que o app é desconhecido (ele não está na Play Store): toque em **Instalar mesmo assim**.
 4. Abra o **Finanças IA** e toque em **Entrar com Google**.
 
-### Windows
-1. Baixe `financas-ia-windows.zip` e extraia numa pasta (ex.: `%LOCALAPPDATA%\Programs\Financas IA`).
+</details>
+
+<details open>
+<summary><b>🪟 Windows</b></summary>
+
+1. Baixe `financas-ia-windows.zip` e extraia numa pasta.
 2. Abra `financasia.exe`. Se quiser, crie um atalho no Menu Iniciar.
 3. **Entrar com Google** abre o navegador só para o login e depois volta para o programa.
 
-### Atualizações
-A partir da versão 1.1.0, o app confere sozinho se há versão nova ao abrir e mostra **"Nova versão — Atualizar"**.
-- **Android:** baixa e abre o instalador. O Android sempre pede um toque de confirmação para apps fora da Play Store.
-- **Windows:** baixa, troca os arquivos e reabre o programa.
+</details>
 
-Também dá para conferir em **Ajustes → Procurar atualização**.
+<details open>
+<summary><b>🌐 Navegador</b></summary>
 
-### Aviso "O Google não verificou este app"
-Pode aparecer no primeiro login. É esperado num projeto pessoal que não passou pela verificação comercial do Google.
-Toque em **Avançado → Acessar Finanças IA**.
+1. Acesse **https://majoreverso.github.io/financas-ia/** e entre com sua conta Google.
+2. Na primeira vez, o app cria a planilha *"Finanças IA — Pessoal"* no seu Drive, com categorias e formas de pagamento iniciais.
+3. Para usar como app, escolha **Instalar** / **Adicionar à tela inicial** no menu do navegador.
 
----
+</details>
 
-## Usar
+**Atualizações.** A partir da versão 1.1.0, o app confere sozinho se há versão nova ao abrir e mostra
+**"Nova versão — Atualizar"**. No Android, o sistema pede um toque de confirmação (apps fora da Play Store); no Windows,
+o programa troca os arquivos e reabre. Também dá para conferir em **Ajustes → Procurar atualização**.
 
-| Tela | O que faz |
-|---|---|
-| **Painel** | Caixa de entrada (pedidos da IA esperando confirmação), entradas, saídas e saldo do mês, gastos por categoria. |
-| **Extrato** | Todos os lançamentos. Toque num deles para editar ou excluir. |
-| **Ajustes** | Conta, status do processador de IA, IA por chave de API, notificações dos bancos (Android) e versão do app. |
-| **Lançar** (botão +) | **Ler com IA**: escreva do seu jeito e confira o que a IA entendeu. **Preencher à mão**: tipo, valor, data, descrição, categoria e forma de pagamento. |
+**Aviso "O Google não verificou este app".** Pode aparecer no primeiro login: é esperado num projeto pessoal que não
+passou pela verificação comercial do Google. Toque em **Avançado → Acessar Finanças IA**.
 
-Na primeira vez, a versão web cria a planilha "Finanças IA — Pessoal" no seu Drive com categorias e formas de
-pagamento iniciais. Você pode editar a planilha diretamente, desde que mantenha os nomes das abas e das colunas.
+## Como funciona
 
-### Mandar lançamentos de outros apps (Muse, automações)
-Qualquer app ou assistente com acesso ao seu Google Planilhas pode **acrescentar uma linha** na aba **Caixa**
+```mermaid
+flowchart TB
+    A["📱 Android"] --> P
+    W["🪟 Windows"] --> P
+    N["🌐 Navegador"] --> P
+    O["🔗 Outros apps<br/>(assistentes, automações)"] -->|"linha na aba Caixa"| P
+    P[("📗 Planilha no seu Google Drive<br/>Lançamentos · Categorias · Config · Caixa")]
+    P <-->|"lê pedidos e devolve rascunhos"| IA["🧠 IA<br/>(Claude, Gemini, OpenRouter ou Ollama local)"]
+```
+
+1. Todos os apps leem e gravam **na mesma planilha**, por isso celular e computador ficam iguais.
+2. Lançamentos feitos **à mão** são gravados na hora, sem IA.
+3. Pedidos para a IA (texto livre, notificações, mensagens de outros apps) entram na aba **Caixa**. A IA interpreta e
+   devolve um rascunho, que aparece na **Caixa de entrada** para você confirmar, editar ou descartar.
+4. A IA pode ser um **provedor por chave de API** (Google Gemini, OpenRouter) configurado no próprio app, ou um
+   **processador opcional no computador** que usa o Claude ou uma IA local com **Ollama**.
+5. Notificações de bancos em formatos comuns já chegam preenchidas por regras, sem precisar de IA, e a categoria é
+   aprendida com o seu histórico.
+
+### Mandar lançamentos de outros apps
+
+Qualquer app ou assistente com acesso ao seu Google Planilhas pode **acrescentar uma linha** na aba **Caixa**,
 preenchendo só estas colunas (as outras ficam vazias):
 
 | Coluna | Valor |
@@ -98,64 +133,102 @@ preenchendo só estas colunas (as outras ficam vazias):
 | E `texto` | o texto da notificação ou mensagem, completo |
 | G `status` | `fila` |
 
-O processador completa os demais campos, interpreta o texto e o item aparece na Caixa de entrada.
+O item é interpretado e aparece na Caixa de entrada para confirmação.
 
-### Ler as notificações dos bancos (Android)
-**Ajustes → Notificações dos bancos.** O app guia os passos:
-1. **Permitir acesso às notificações** e ativar o Finanças IA.
-   No Android 13 ou mais novo, se a opção estiver bloqueada ("configuração restrita"), abra as informações do app,
-   toque no menu ⋮ → **Permitir configurações restritas** e volte ao passo 1.
+### Tecnologias
+
+| Parte | Tecnologia |
+|---|---|
+| Apps Android e Windows | Flutter (Dart), com leitor de notificações nativo em Kotlin no Android |
+| Versão web | PWA em JavaScript puro, instalável e com fila para quando a conexão cai |
+| Dados | Google Planilhas (API do Sheets) no Drive de cada pessoa |
+| IA | Claude, Google Gemini, OpenRouter ou Ollama (local) |
+
+## Guia rápido das telas
+
+| Tela | O que faz |
+|---|---|
+| **Painel** | Caixa de entrada, entradas, saídas e saldo do mês, gastos por categoria. |
+| **Extrato** | Todos os lançamentos. Toque num deles para editar ou excluir. |
+| **Lançar** (botão +) | **Ler com IA**: escreva do seu jeito e confira. **Preencher à mão**: todos os campos. |
+| **Ajustes** | Conta, status da IA, IA por chave de API, notificações dos bancos (Android) e versão do app. |
+
+<details>
+<summary><b>🔔 Ler as notificações dos bancos (Android)</b></summary>
+
+Em **Ajustes → Notificações dos bancos**, o app guia os passos:
+
+1. **Permitir acesso às notificações** e ativar o Finanças IA. No Android 13 ou mais novo, se a opção estiver
+   bloqueada ("configuração restrita"), abra as informações do app, toque no menu ⋮ → **Permitir configurações
+   restritas** e volte ao passo 1.
 2. **Liberar da economia de bateria**, para o celular não fechar o app em segundo plano.
 
-A partir daí, compras, Pix e transferências de qualquer banco aparecem na Caixa de entrada para você confirmar.
-A tela mostra as últimas notificações capturadas e o que aconteceu com cada uma (enviada, repetida, enviada para a IA).
+A partir daí, compras, Pix e transferências de qualquer banco aparecem na Caixa de entrada para você confirmar. A tela
+mostra as últimas notificações capturadas e o que aconteceu com cada uma.
 
-### IA sem depender do computador (chave de API)
-**Ajustes → IA por chave de API.** Escolha o provedor, cole a chave, toque em **Buscar modelos**, **Testar** e **Salvar**.
+</details>
 
-| Provedor | Onde pegar a chave | Custo |
+<details>
+<summary><b>🔑 IA sem depender do computador (chave de API)</b></summary>
+
+Em **Ajustes → IA por chave de API**, escolha o provedor, cole a sua chave, toque em **Buscar modelos**, **Testar** e
+**Salvar**. Você escolhe se ela é usada **só quando o computador estiver desligado** ou **sempre**.
+
+| Provedor | Onde conseguir | Custo |
 |---|---|---|
-| Google Gemini | https://aistudio.google.com → Get API key | tem uso gratuito |
-| OpenRouter | https://openrouter.ai → Keys | modelos terminados em `:free` não cobram |
+| Google Gemini | [Google AI Studio](https://aistudio.google.com) | tem uso gratuito |
+| OpenRouter | [openrouter.ai](https://openrouter.ai) | modelos terminados em `:free` não cobram |
 
-Você escolhe se a chave é usada **só quando o computador estiver desligado** ou **sempre**.
+</details>
 
-### Processador no computador (opcional)
-Quem tiver o processador do computador pode usar a assinatura do Claude ou uma IA local (Ollama), e também
-cadastrar uma chave de API pela linha de comando:
+<details>
+<summary><b>🔁 Lançamentos repetidos</b></summary>
 
-```
-python worker.py --chave gemini SUA_CHAVE
-python worker.py --chave openrouter SUA_CHAVE [modelo]
-```
-
-A chave fica só naquele computador (`%LOCALAPPDATA%\FinancasIA\ai.json`).
-
-### Lançamentos repetidos
 A mesma compra pode chegar por vários caminhos (notificação do celular, outro app, lançamento à mão). O app compara
 **valor** e **horário** e deixa entrar uma vez só. Ao salvar algo com o mesmo valor e a mesma data de um lançamento
 que já existe, ele pergunta antes.
 
+</details>
+
+## Roadmap
+
+O trabalho está organizado em **[milestones](https://github.com/majoreverso/financas-ia/milestones)**:
+
+| Marco | Foco |
+|---|---|
+| 🚨 [Correções críticas de dados](https://github.com/majoreverso/financas-ia/milestone/1) | Nada de lançamento perdido, duplicado ou com valor errado. |
+| 🔄 [Confiabilidade e sincronização](https://github.com/majoreverso/financas-ia/milestone/2) | Uso sem internet, sincronização entre aparelhos, atualizações e desempenho. |
+| 📱 [App nativo — funcionalidades](https://github.com/majoreverso/financas-ia/milestone/3) | Planilha da Casa, Extrato com filtros, foto, metas, IA no aparelho e instalador para Windows. |
+| 🧪 [Qualidade: testes, CI e documentação](https://github.com/majoreverso/financas-ia/milestone/4) | Testes automatizados, integração contínua, releases reproduzíveis e documentação. |
+| ♿ [Acessibilidade e UX](https://github.com/majoreverso/financas-ia/milestone/5) | Leitores de tela, mensagens de erro claras e ajustes de uso. |
+
+Já pronto: login com Google nos três ambientes, lançar à mão e por IA, Caixa de entrada, atualização automática,
+leitura das notificações dos bancos, filtro de repetidos e IA por chave de API. Detalhes no [CHANGELOG](CHANGELOG.md).
+
+## Como acompanhar e contribuir
+
+- 📋 **[Issues abertas](https://github.com/majoreverso/financas-ia/issues)** — filtre por
+  [prioridade alta](https://github.com/majoreverso/financas-ia/issues?q=is%3Aopen+label%3A%22prioridade%3A+alta%22),
+  [bugs](https://github.com/majoreverso/financas-ia/issues?q=is%3Aopen+label%3Abug) ou
+  [melhorias](https://github.com/majoreverso/financas-ia/issues?q=is%3Aopen+label%3Amelhoria).
+- 🐞 Encontrou um problema? [Relate aqui](https://github.com/majoreverso/financas-ia/issues/new/choose).
+- 💡 Tem uma ideia? [Sugira uma melhoria](https://github.com/majoreverso/financas-ia/issues/new/choose).
+- 📦 Versões publicadas: [Releases](https://github.com/majoreverso/financas-ia/releases).
+
+Ao abrir uma issue, use valores de exemplo: não cole dados financeiros reais nem informações pessoais.
+
+## Privacidade
+
+- Seus lançamentos ficam **numa planilha no seu próprio Google Drive**. Não há servidor nem banco de dados de terceiros.
+- O app pede ao Google acesso **só às planilhas que ele mesmo criou ou que você abriu nele** — não vê os outros
+  arquivos do seu Drive.
+- O login é feito na tela do próprio Google.
+- Você pode revogar o acesso a qualquer momento em [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+
+Leia a **[política de privacidade](https://majoreverso.github.io/financas-ia/privacidade.html)** completa.
+
 ---
 
-## Estado atual e próximos passos
-
-Pronto:
-- Login com Google no Android, Windows e navegador
-- Lançar à mão, editar, excluir
-- Lançar por texto com IA, Caixa de entrada com confirmar/descartar
-- Atualização automática
-- Leitura das notificações dos bancos no Android, com regras para os formatos comuns
-- Filtro de lançamentos repetidos
-- IA por chave de API (Gemini ou OpenRouter)
-
-Próximos: lançar por foto de recibo, planilha compartilhada da casa (divisão de contas), metas, uso sem internet e
-IA rodando dentro do celular.
-
----
-
-## Segurança
-
-- Nenhuma senha é guardada pelo app. O login é feito pelo próprio Google.
-- Chaves de API que você cadastrar ficam **só no seu aparelho**, nunca na planilha nem neste repositório.
-- Para revogar o acesso: https://myaccount.google.com/permissions
+<div align="center">
+<sub>Feito com Flutter, Google Planilhas e IA · <a href="https://majoreverso.github.io/financas-ia/">majoreverso.github.io/financas-ia</a></sub>
+</div>
