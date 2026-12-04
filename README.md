@@ -20,7 +20,7 @@
 [**Baixar**](https://github.com/majoreverso/financas-ia/releases/latest) ·
 [**Usar no navegador**](https://majoreverso.github.io/financas-ia/) ·
 [Novidades](CHANGELOG.md) ·
-[Roadmap](#roadmap) ·
+[Roadmap](#roadmap) · [Quadro](https://github.com/users/majoreverso/projects/1) ·
 [Privacidade](https://majoreverso.github.io/financas-ia/privacidade.html)
 
 </div>
@@ -192,7 +192,7 @@ que já existe, ele pergunta antes.
 
 ## Roadmap
 
-O trabalho está organizado em **[milestones](https://github.com/majoreverso/financas-ia/milestones)**:
+O andamento fica no **[quadro Finanças IA — Roadmap](https://github.com/users/majoreverso/projects/1)** (A fazer → Em andamento → Feito), e o trabalho está agrupado em **[milestones](https://github.com/majoreverso/financas-ia/milestones)**:
 
 | Marco | Foco |
 |---|---|
