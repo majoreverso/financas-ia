@@ -2,6 +2,10 @@
 
 Formato: o que mudou para quem usa. A versão mais nova fica no topo.
 
+## 1.4.1 (04/12/2026) — Android
+- Convidar para a Casa: quando o Google recusa o compartilhamento feito pelo app, o app inclui a pessoa nos moradores,
+  guia o compartilhamento pelo botão Compartilhar do Google Planilhas e copia um link pronto para mandar a ela.
+
 ## 1.4.0 (04/12/2026) — Android
 - **Primeiro acesso guiado**: depois do login, o app cria a sua planilha sozinho e mostra um passo a passo para
   liberar a leitura das notificações, a bateria, ligar a IA e entrar (ou criar) a Casa. Já sai registrando.
