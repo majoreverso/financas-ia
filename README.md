@@ -47,7 +47,7 @@ sua confirmação.
 
 | | Recurso | Android / Windows | Navegador |
 |---|---|:---:|:---:|
-| ✍️ | **Lançar por texto com IA** — escreva do seu jeito e confira o que a IA entendeu | ✅ | ✅ |
+| ✍️ | **Lançar por texto com IA** — escreva do seu jeito e a IA lança no extrato | ✅ | ✅ |
 | 🧾 | **Lançar à mão** — tipo, valor, data, descrição, categoria e forma de pagamento | ✅ | ✅ |
 | 📥 | **Caixa de entrada** (ícone no topo) — pedidos da IA esperando você confirmar, editar ou descartar | ✅ | ✅ |
 | 💳 | **Cartões de crédito** — fatura atual, vencimento, limite disponível e compras parceladas | ✅ | — |
@@ -59,7 +59,10 @@ sua confirmação.
 | ⬆️ | **Atualização automática** — avisa quando há versão nova e instala | ✅ | — |
 | 📷 | **Lançar por foto** de recibo e pelo "Compartilhar" do celular | [em breve](https://github.com/majoreverso/financas-ia/issues/37) | ✅ |
 | 🎯 | **Metas** mensais por categoria e meta de economia do ano | [em breve](https://github.com/majoreverso/financas-ia/issues/38) | ✅ |
-| 🏠 | **Planilha da Casa** compartilhada: divisão de contas, contas fixas e acertos entre moradores | [em breve](https://github.com/majoreverso/financas-ia/issues/35) | ✅ |
+| 🏠 | **Planilha da Casa** compartilhada: divisão de contas, contas fixas e acertos entre moradores | ✅ | ✅ |
+| 💬 | **Conversa da Casa** — recados rápidos entre os moradores | ✅ | — |
+| 🧭 | **Primeiro acesso guiado** — permissões, IA e Casa num passo a passo | ✅ | — |
+| 🎨 | **Temas** — claro, escuro ou automático, em cinco cores | ✅ | — |
 | 🔗 | **Integração com outros apps** (assistentes, automações) pela aba *Caixa* da planilha | ✅ | ✅ |
 
 ## Como usar
@@ -72,7 +75,10 @@ Os instaladores ficam na página de **[Releases](https://github.com/majoreverso/
 1. No celular, abra a página de Releases e baixe `financas-ia.apk`.
 2. Ao abrir o arquivo, permita **instalar apps desta fonte**.
 3. O Play Protect pode avisar que o app é desconhecido (ele não está na Play Store): toque em **Instalar mesmo assim**.
-4. Abra o **Finanças IA** e toque em **Entrar com Google**. Na primeira vez, toque em **Criar minha planilha**.
+4. Abra o **Finanças IA** e toque em **Entrar com Google**. Na primeira vez, o app cria a sua planilha e mostra um
+   passo a passo para liberar as notificações, ligar a IA e criar ou entrar numa Casa.
+5. **Recebeu convite para uma Casa?** Toque em **Recebi um convite**: abre uma página com 3 passos (entrar com a sua
+   conta, escolher a planilha da Casa, voltar ao app). O Google exige essa escolha uma única vez.
 
 </details>
 

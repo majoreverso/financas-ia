@@ -2,6 +2,24 @@
 
 Formato: o que mudou para quem usa. A versão mais nova fica no topo.
 
+## 1.4.0 (04/12/2026) — Android
+- **Primeiro acesso guiado**: depois do login, o app cria a sua planilha sozinho e mostra um passo a passo para
+  liberar a leitura das notificações, a bateria, ligar a IA e entrar (ou criar) a Casa. Já sai registrando.
+- **Casa no app** (seletor 👤 Minhas | 🏠 Casa no topo): quem deve a quem, registrar acerto, total do mês e a sua
+  parte, contas fixas com "Lançar", divisão igual, por % ou por R$, e convites por e-mail. Mesma planilha da versão web.
+- **Entrar numa Casa pelo app**: o botão "Recebi um convite" abre uma página guiada de 3 passos (entrar, escolher a
+  planilha, voltar ao app). O app percebe sozinho quando você volta. A parte pessoal de cada um continua separada.
+- **Conversa da Casa**: mensagens rápidas entre os moradores na Caixa de entrada.
+- **A IA lança tudo direto** no extrato, inclusive o que você escreve em "Ler com IA". A Caixa de entrada virou um
+  **registro** do que entrou, do que ficou repetido e do que deu erro.
+- **Extrato** mostra a forma de pagamento (⚡ Pix, 💳 Crédito…) e o banco (cartão ou app que avisou).
+- **Painel**: tocar em Entrou, Saiu, Saldo ou numa categoria abre só aqueles lançamentos.
+- **Visual novo e temas**: em Ajustes → Aparência, escolha Claro, Escuro ou Automático e a cor do app (Verde, Azul,
+  Roxo, Coral ou Grafite). Cartões de crédito com cara de cartão, Painel com o saldo em destaque e estados vazios mais
+  simpáticos.
+- **Ícone novo**: barras subindo com o brilho da IA.
+- Esta versão foi publicada só para Android; o programa do Windows continua na 1.3.0.
+
 ## 1.3.0 (04/12/2026)
 - **Cartões de crédito** (nova aba Cartões): nome, final, limite, dia de fechamento e de vencimento. Cada cartão mostra a
   fatura atual, a fatura fechada a pagar, o vencimento e o limite disponível; tocando, dá para navegar pelas faturas.

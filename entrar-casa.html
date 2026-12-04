@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar na Casa · Finanças IA</title>
+  <meta name="theme-color" content="#0f7a5a">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .guide { width: 100%; max-width: 420px; text-align: center; }
+    .dots { display: flex; gap: 8px; justify-content: center; margin: 4px 0 20px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); transition: .3s; }
+    .dots span.on { background: var(--accent); width: 28px; border-radius: 6px; }
+    .step { background: var(--surface-1); border: 1px solid var(--border); border-radius: 20px; padding: 28px 22px; }
+    .art { font-size: 72px; line-height: 1; margin-bottom: 12px; animation: pop .5s ease; }
+    .step h1 { font-size: 22px; margin: 6px 0 8px; }
+    .step p { color: var(--text-secondary); margin: 0 0 20px; }
+    .btn.big { width: 100%; padding: 16px; font-size: 18px; border-radius: 14px; }
+    .hint { font-size: 14px; color: var(--text-secondary); margin-top: 14px; }
+    .err { color: var(--critical); margin-top: 14px; font-size: 14px; }
+    .bounce { display: inline-block; animation: bounce 1.2s infinite; }
+    @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .confetti { position: fixed; top: -10px; font-size: 22px; animation: fall linear forwards; pointer-events: none; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+  </style>
+</head>
+<body>
+  <main class="guide">
+    <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+    <!-- 1. Entrar -->
+    <section class="step" id="s1">
+      <div class="art">🔑</div>
+      <h1>Oi! Vamos te colocar na Casa</h1>
+      <p>Primeiro, entre com a <b>mesma conta Google</b> que você usa no app Finanças IA.</p>
+      <div class="bounce">👇</div>
+      <button class="btn primary big" id="b-login">Entrar com Google</button>
+      <p class="hint">Se aparecer "O Google não verificou este app", toque em <b>Avançado → Acessar Finanças IA</b>.</p>
+    </section>
+
+    <!-- 2. Escolher a planilha -->
+    <section class="step" id="s2" hidden>
+      <div class="art">📗</div>
+      <h1>Agora escolha a planilha da Casa</h1>
+      <p>Vai abrir o seu Google Drive. Toque na planilha <b>"Finanças IA — Casa"</b> que compartilharam com você.</p>
+      <div class="bounce">👇</div>
+      <button class="btn primary big" id="b-pick">Escolher a planilha</button>
+      <p class="hint">Não encontrou? Confira se o convite chegou no seu e-mail e se você entrou com a conta certa.</p>
+    </section>
+
+    <!-- 3. Pronto -->
+    <section class="step" id="s3" hidden>
+      <div class="art">🎉</div>
+      <h1>Pronto, você está na Casa!</h1>
+      <p>Agora é só voltar para o app: as contas da casa já aparecem lá, no botão <b>🏠 Casa</b> do topo.</p>
+      <a class="btn primary big" id="b-back" href="intent://casa#Intent;scheme=financasia;package=io.github.majoreverso.financasia;end">Voltar para o Finanças IA</a>
+      <p class="hint">No computador, pode fechar esta aba e voltar para o programa.</p>
+    </section>
+
+    <p class="err" id="err" hidden></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    "use strict";
+    const $ = (s) => document.querySelector(s);
+    const backend = new Fin.GoogleBackend(window.FIN_CONFIG || {});
+    const store = new Fin.Store(backend);
+
+    function go(n) {
+      for (const i of [1, 2, 3]) $(`#s${i}`).hidden = i !== n;
+      document.querySelectorAll(".dots span").forEach((d, i) => d.classList.toggle("on", i < n));
+      $("#err").hidden = true;
+    }
+    function fail(e) { $("#err").textContent = `⚠️ ${e.message || e}`; $("#err").hidden = false; }
+    function confetti() {
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.textContent = ["🎉", "✨", "💚", "🏠", "🎊"][i % 5];
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.animationDuration = 2 + Math.random() * 2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
+      }
+    }
+
+    $("#b-login").onclick = async () => {
+      try {
+        localStorage.setItem("mode", "google");
+        await backend.signIn();
+        $("#b-login").textContent = "Preparando…";
+        await store.refresh();
+        go(2);
+      } catch (e) { fail(e); $("#b-login").textContent = "Entrar com Google"; }
+    };
+    $("#b-pick").onclick = async () => {
+      try {
+        if (await store.joinCasa()) { go(3); confetti(); }
+      } catch (e) { fail(e); }
+    };
+    if (backend.valid()) store.refresh().then(() => go(store.c ? 3 : 2)).catch(() => {});
+  </script>
+</body>
+</html>
