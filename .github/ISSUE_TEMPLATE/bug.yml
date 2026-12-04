@@ -24,7 +24,7 @@ body:
     id: versao
     attributes:
       label: Versão do app
-      description: Veja em Ajustes (ex.: 1.2.0). Na versão web, informe o navegador.
+      description: "Veja em Ajustes (ex.: 1.2.0). Na versão web, informe o navegador."
       placeholder: "1.2.0"
   - type: textarea
     id: oque
