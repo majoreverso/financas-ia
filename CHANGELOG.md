@@ -2,6 +2,15 @@
 
 Formato: o que mudou para quem usa. A versão mais nova fica no topo.
 
+## 1.2.1 (04/12/2026)
+- **Caixa de entrada virou um botão** no topo da tela (ícone de bandeja com o número de itens esperando), que abre
+  numa tela própria. O Painel ficou só com o resumo do mês.
+- Correção: mensagens vindas de outros apps (ex.: Muse) ficavam presas em "processando" quando a IA do celular as lia,
+  e uma linha extra aparecia na planilha. Itens parados há mais de 3 minutos voltam sozinhos para a fila.
+- Forma de pagamento: gasto que não é Pix (nem débito ou boleto escrito na mensagem) passa a vir como
+  **Cartão de Crédito**. Dá para trocar no app ao conferir.
+- A IA passa a reconhecer compras aprovadas que vêm com aviso de cashback ou pontos (antes eram tratadas como propaganda).
+
 ## 1.2.0 (03/12/2026)
 - **Android lê as notificações dos bancos** (Ajustes → Notificações dos bancos). Funciona com qualquer banco ou app
   de pagamento: reconhece compra, Pix, transferência e pagamento, e ignora saldo, fatura, códigos e propaganda.
