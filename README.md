@@ -81,7 +81,7 @@ Toque em **Avançado → Acessar Finanças IA**.
 |---|---|
 | **Painel** | Caixa de entrada (pedidos da IA esperando confirmação), entradas, saídas e saldo do mês, gastos por categoria. |
 | **Extrato** | Todos os lançamentos. Toque num deles para editar ou excluir. |
-| **Ajustes** | Conta, status do processador de IA e versão do app. |
+| **Ajustes** | Conta, status do processador de IA, IA por chave de API, notificações dos bancos (Android) e versão do app. |
 | **Lançar** (botão +) | **Ler com IA**: escreva do seu jeito e confira o que a IA entendeu. **Preencher à mão**: tipo, valor, data, descrição, categoria e forma de pagamento. |
 
 Na primeira vez, a versão web cria a planilha "Finanças IA — Pessoal" no seu Drive com categorias e formas de
@@ -100,6 +100,42 @@ preenchendo só estas colunas (as outras ficam vazias):
 
 O processador completa os demais campos, interpreta o texto e o item aparece na Caixa de entrada.
 
+### Ler as notificações dos bancos (Android)
+**Ajustes → Notificações dos bancos.** O app guia os passos:
+1. **Permitir acesso às notificações** e ativar o Finanças IA.
+   No Android 13 ou mais novo, se a opção estiver bloqueada ("configuração restrita"), abra as informações do app,
+   toque no menu ⋮ → **Permitir configurações restritas** e volte ao passo 1.
+2. **Liberar da economia de bateria**, para o celular não fechar o app em segundo plano.
+
+A partir daí, compras, Pix e transferências de qualquer banco aparecem na Caixa de entrada para você confirmar.
+A tela mostra as últimas notificações capturadas e o que aconteceu com cada uma (enviada, repetida, enviada para a IA).
+
+### IA sem depender do computador (chave de API)
+**Ajustes → IA por chave de API.** Escolha o provedor, cole a chave, toque em **Buscar modelos**, **Testar** e **Salvar**.
+
+| Provedor | Onde pegar a chave | Custo |
+|---|---|---|
+| Google Gemini | https://aistudio.google.com → Get API key | tem uso gratuito |
+| OpenRouter | https://openrouter.ai → Keys | modelos terminados em `:free` não cobram |
+
+Você escolhe se a chave é usada **só quando o computador estiver desligado** ou **sempre**.
+
+### Processador no computador (opcional)
+Quem tiver o processador do computador pode usar a assinatura do Claude ou uma IA local (Ollama), e também
+cadastrar uma chave de API pela linha de comando:
+
+```
+python worker.py --chave gemini SUA_CHAVE
+python worker.py --chave openrouter SUA_CHAVE [modelo]
+```
+
+A chave fica só naquele computador (`%LOCALAPPDATA%\FinancasIA\ai.json`).
+
+### Lançamentos repetidos
+A mesma compra pode chegar por vários caminhos (notificação do celular, outro app, lançamento à mão). O app compara
+**valor** e **horário** e deixa entrar uma vez só. Ao salvar algo com o mesmo valor e a mesma data de um lançamento
+que já existe, ele pergunta antes.
+
 ---
 
 ## Estado atual e próximos passos
@@ -109,14 +145,11 @@ Pronto:
 - Lançar à mão, editar, excluir
 - Lançar por texto com IA, Caixa de entrada com confirmar/descartar
 - Atualização automática
+- Leitura das notificações dos bancos no Android, com regras para os formatos comuns
+- Filtro de lançamentos repetidos
+- IA por chave de API (Gemini ou OpenRouter)
 
-Em desenvolvimento (1.2.0):
-- **Android lê as notificações** dos apps de banco e pagamento e manda as transações para a Caixa sozinho
-- Regras prontas para os formatos mais comuns (Banco do Brasil, Nubank, Mercado Pago, Itaú, Bradesco), sem precisar de IA
-- **Filtro de repetidos**: a mesma compra vinda do celular, do computador e de outro app entra uma vez só
-- **IA por chave de API** (OpenRouter ou Google Gemini), para a IA funcionar sem o computador ligado
-
-Depois: lançar por foto de recibo, planilha compartilhada da casa (divisão de contas), metas, uso sem internet e
+Próximos: lançar por foto de recibo, planilha compartilhada da casa (divisão de contas), metas, uso sem internet e
 IA rodando dentro do celular.
 
 ---

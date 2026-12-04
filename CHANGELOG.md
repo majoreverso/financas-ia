@@ -2,11 +2,19 @@
 
 Formato: o que mudou para quem usa. A versão mais nova fica no topo.
 
-## 1.2.0 (em desenvolvimento)
-- Android: leitura das notificações dos apps de banco e pagamento, com envio automático das transações para a Caixa.
-- Regras para os formatos mais comuns de Banco do Brasil, Nubank, Mercado Pago, Itaú e Bradesco.
-- Filtro de lançamentos repetidos entre celular, computador e outros apps.
-- IA por chave de API (OpenRouter ou Google Gemini), configurável nos Ajustes.
+## 1.2.0 (03/12/2026)
+- **Android lê as notificações dos bancos** (Ajustes → Notificações dos bancos). Funciona com qualquer banco ou app
+  de pagamento: reconhece compra, Pix, transferência e pagamento, e ignora saldo, fatura, códigos e propaganda.
+  Mesmo com o app fechado, a transação vai para a Caixa de entrada; sem internet, fica guardada e sobe depois.
+- **Regras prontas** para os formatos comuns (Banco do Brasil, Nubank, Mercado Pago, Itaú, Bradesco): o lançamento já
+  chega preenchido, sem precisar de IA. A categoria é aprendida com o histórico (o mesmo estabelecimento recebe a
+  categoria que você usou antes).
+- **Filtro de repetidos**: a mesma compra vinda da notificação, de outro app (ex.: Muse) ou lançada à mão entra uma
+  vez só (mesmo valor e horário próximo). Ao salvar algo com mesmo valor e data de um lançamento existente, o app pergunta.
+- **IA por chave de API** (Ajustes → IA por chave de API): Google Gemini (tem uso gratuito) ou OpenRouter (tem modelos
+  gratuitos). Com ela, o celular e o Windows leem a Caixa sem depender do computador ligado. A chave fica só no aparelho.
+- Processador do computador: comando `--chave gemini|openrouter CHAVE` e uso da chave como reserva quando o Claude falha.
+- Quando o modelo de IA escolhido está sobrecarregado, o app tenta outro automaticamente.
 
 ## 1.1.0 (03/12/2026)
 - **Atualização automática**: o app avisa quando há versão nova e instala com um toque (Android) ou sozinho (Windows).
