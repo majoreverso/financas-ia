@@ -49,12 +49,13 @@ sua confirmação.
 |---|---|:---:|:---:|
 | ✍️ | **Lançar por texto com IA** — escreva do seu jeito e confira o que a IA entendeu | ✅ | ✅ |
 | 🧾 | **Lançar à mão** — tipo, valor, data, descrição, categoria e forma de pagamento | ✅ | ✅ |
-| 📥 | **Caixa de entrada** — pedidos da IA e de outros apps esperando você confirmar, editar ou descartar | ✅ | ✅ |
+| 📥 | **Caixa de entrada** (ícone no topo) — pedidos da IA esperando você confirmar, editar ou descartar | ✅ | ✅ |
+| 💳 | **Cartões de crédito** — fatura atual, vencimento, limite disponível e compras parceladas | ✅ | — |
 | 📊 | **Painel** — entradas, saídas e saldo do mês, gastos por categoria | ✅ | ✅ |
 | 📜 | **Extrato** — todos os lançamentos; toque para editar ou excluir | ✅ | ✅ |
-| 🔔 | **Notificações dos bancos** — compras, Pix e transferências viram lançamentos para conferir | Android | — |
+| 🔔 | **Notificações dos bancos** — compras, Pix e transferências entram direto no extrato (ou na Caixa de entrada, se preferir) | Android | — |
 | 🔁 | **Filtro de repetidos** — a mesma compra vinda de vários caminhos entra uma vez só | ✅ | — |
-| 🔑 | **IA por chave de API** (Google Gemini ou OpenRouter), sem depender do computador ligado | ✅ | — |
+| 🔑 | **IA por chave de API** (Google Gemini ou OpenRouter): o app funciona sozinho, sem computador | ✅ | — |
 | ⬆️ | **Atualização automática** — avisa quando há versão nova e instala | ✅ | — |
 | 📷 | **Lançar por foto** de recibo e pelo "Compartilhar" do celular | [em breve](https://github.com/majoreverso/financas-ia/issues/37) | ✅ |
 | 🎯 | **Metas** mensais por categoria e meta de economia do ano | [em breve](https://github.com/majoreverso/financas-ia/issues/38) | ✅ |
@@ -71,7 +72,7 @@ Os instaladores ficam na página de **[Releases](https://github.com/majoreverso/
 1. No celular, abra a página de Releases e baixe `financas-ia.apk`.
 2. Ao abrir o arquivo, permita **instalar apps desta fonte**.
 3. O Play Protect pode avisar que o app é desconhecido (ele não está na Play Store): toque em **Instalar mesmo assim**.
-4. Abra o **Finanças IA** e toque em **Entrar com Google**.
+4. Abra o **Finanças IA** e toque em **Entrar com Google**. Na primeira vez, toque em **Criar minha planilha**.
 
 </details>
 
@@ -114,10 +115,10 @@ flowchart TB
 
 1. Todos os apps leem e gravam **na mesma planilha**, por isso celular e computador ficam iguais.
 2. Lançamentos feitos **à mão** são gravados na hora, sem IA.
-3. Pedidos para a IA (texto livre, notificações, mensagens de outros apps) entram na aba **Caixa**. A IA interpreta e
-   devolve um rascunho, que aparece na **Caixa de entrada** para você confirmar, editar ou descartar.
-4. A IA pode ser um **provedor por chave de API** (Google Gemini, OpenRouter) configurado no próprio app, ou um
-   **processador opcional no computador** que usa o Claude ou uma IA local com **Ollama**.
+3. Notificações dos bancos e mensagens de outros apps entram **direto no extrato** (dá para desligar em Ajustes e
+   conferir uma a uma). O que você escreve em **Ler com IA** volta como rascunho para você conferir antes de salvar.
+4. A IA pode ser um **provedor por chave de API** (Google Gemini, OpenRouter) configurado no próprio app, que funciona
+   **sem computador nenhum**, ou um **processador opcional no computador** que usa o Claude ou uma IA local com **Ollama**.
 5. Notificações de bancos em formatos comuns já chegam preenchidas por regras, sem precisar de IA, e a categoria é
    aprendida com o seu histórico.
 
@@ -133,7 +134,7 @@ preenchendo só estas colunas (as outras ficam vazias):
 | E `texto` | o texto da notificação ou mensagem, completo |
 | G `status` | `fila` |
 
-O item é interpretado e aparece na Caixa de entrada para confirmação.
+O item é interpretado e entra direto no extrato (ou na Caixa de entrada, se "Lançar direto no extrato" estiver desligado).
 
 ### Tecnologias
 
@@ -148,10 +149,11 @@ O item é interpretado e aparece na Caixa de entrada para confirmação.
 
 | Tela | O que faz |
 |---|---|
-| **Painel** | Caixa de entrada, entradas, saídas e saldo do mês, gastos por categoria. |
-| **Extrato** | Todos os lançamentos. Toque num deles para editar ou excluir. |
+| **Painel** | Entradas, saídas e saldo do mês, gastos por categoria. A Caixa de entrada fica no ícone 📥 do topo. |
+| **Extrato** | Todos os lançamentos, com cartão e parcela. Toque num deles para editar ou excluir. |
+| **Cartões** | Fatura atual e fechada, vencimento e limite disponível de cada cartão. Toque para ver as compras de cada fatura. |
 | **Lançar** (botão +) | **Ler com IA**: escreva do seu jeito e confira. **Preencher à mão**: todos os campos. |
-| **Ajustes** | Conta, status da IA, IA por chave de API, notificações dos bancos (Android) e versão do app. |
+| **Ajustes** | Conta, lançar direto no extrato, IA por chave de API, notificações dos bancos (Android) e versão do app. |
 
 <details>
 <summary><b>🔔 Ler as notificações dos bancos (Android)</b></summary>
@@ -163,8 +165,10 @@ Em **Ajustes → Notificações dos bancos**, o app guia os passos:
    restritas** e volte ao passo 1.
 2. **Liberar da economia de bateria**, para o celular não fechar o app em segundo plano.
 
-A partir daí, compras, Pix e transferências de qualquer banco aparecem na Caixa de entrada para você confirmar. A tela
-mostra as últimas notificações capturadas e o que aconteceu com cada uma.
+A partir daí, compras, Pix e transferências de qualquer banco entram direto no extrato. Gasto que não é Pix vem como
+**Cartão de Crédito** (débito e boleto só quando a notificação diz); se a notificação mostra "final 1234" ou "em 3x", o
+lançamento já vai para o cartão certo e é dividido nas parcelas. A tela mostra as últimas notificações capturadas e o
+que aconteceu com cada uma.
 
 </details>
 
@@ -172,12 +176,26 @@ mostra as últimas notificações capturadas e o que aconteceu com cada uma.
 <summary><b>🔑 IA sem depender do computador (chave de API)</b></summary>
 
 Em **Ajustes → IA por chave de API**, escolha o provedor, cole a sua chave, toque em **Buscar modelos**, **Testar** e
-**Salvar**. Você escolhe se ela é usada **só quando o computador estiver desligado** ou **sempre**.
+**Salvar**. Por padrão ela é usada **sempre** (o app não depende do computador); dá para trocar para "só quando o
+computador estiver desligado".
 
 | Provedor | Onde conseguir | Custo |
 |---|---|---|
 | Google Gemini | [Google AI Studio](https://aistudio.google.com) | tem uso gratuito |
 | OpenRouter | [openrouter.ai](https://openrouter.ai) | modelos terminados em `:free` não cobram |
+
+</details>
+
+<details>
+<summary><b>💳 Cartões de crédito e parcelas</b></summary>
+
+Na aba **Cartões**, toque em **Adicionar cartão** e informe nome, final (4 dígitos), limite, dia do fechamento e dia do
+vencimento. Ao lançar no crédito, escolha o cartão e em quantas vezes:
+
+- A compra parcelada vira **um lançamento por parcela**, uma por mês (os centavos que sobram vão na última).
+- Compra feita **no dia do fechamento ou depois** entra na fatura seguinte.
+- **Limite disponível** = limite − tudo o que ainda não venceu (inclui parcelas futuras). Fatura vencida conta como paga.
+- Os cartões ficam na aba **Cartões** da planilha; o app cria a aba e as colunas novas sozinho em planilhas antigas.
 
 </details>
 
@@ -203,7 +221,8 @@ O andamento fica no **[quadro Finanças IA — Roadmap](https://github.com/users
 | ♿ [Acessibilidade e UX](https://github.com/majoreverso/financas-ia/milestone/5) | Leitores de tela, mensagens de erro claras e ajustes de uso. |
 
 Já pronto: login com Google nos três ambientes, lançar à mão e por IA, Caixa de entrada, atualização automática,
-leitura das notificações dos bancos, filtro de repetidos e IA por chave de API. Detalhes no [CHANGELOG](CHANGELOG.md).
+leitura das notificações dos bancos direto no extrato, filtro de repetidos, IA por chave de API e cartões de crédito
+com fatura e parcelas. Detalhes no [CHANGELOG](CHANGELOG.md).
 
 ## Como acompanhar e contribuir
 

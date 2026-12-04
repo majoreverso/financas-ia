@@ -2,6 +2,20 @@
 
 Formato: o que mudou para quem usa. A versão mais nova fica no topo.
 
+## 1.3.0 (04/12/2026)
+- **Cartões de crédito** (nova aba Cartões): nome, final, limite, dia de fechamento e de vencimento. Cada cartão mostra a
+  fatura atual, a fatura fechada a pagar, o vencimento e o limite disponível; tocando, dá para navegar pelas faturas.
+- **Compras parceladas**: ao lançar no crédito, escolha o cartão e em quantas vezes. Cada parcela vira um lançamento,
+  uma por mês. Notificações e mensagens com "em 3x" ou "final 1234" já chegam no cartão e nas parcelas certas.
+- **Direto no extrato**: notificações dos bancos e mensagens de outros apps (ex.: Muse) são lançadas sem pedir
+  confirmação. Dá para desligar em Ajustes → Lançar direto no extrato. O que você escreve em "Ler com IA" continua
+  aparecendo para conferir.
+- **Sem depender do computador**: a IA por chave de API passa a ser usada sempre por padrão, e o app cria a planilha
+  "Finanças IA — Pessoal" na primeira vez (antes era preciso abrir a versão web).
+- Notificação sem histórico do estabelecimento recebe uma categoria pelas palavras mais comuns (mercado, farmácia,
+  posto, streaming…), em vez de ficar sem categoria.
+- Compra aprovada com aviso de pontos não é mais ignorada.
+
 ## 1.2.1 (04/12/2026)
 - **Caixa de entrada virou um botão** no topo da tela (ícone de bandeja com o número de itens esperando), que abre
   numa tela própria. O Painel ficou só com o resumo do mês.

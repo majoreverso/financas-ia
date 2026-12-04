@@ -13,7 +13,7 @@
 
 const SCHEMA = {
   pessoal: {
-    "Lançamentos": ["id", "data", "descricao", "categoria", "pagamento", "valor", "tipo", "origem", "criado_em", "atualizado_em", "excluido"],
+    "Lançamentos": ["id", "data", "descricao", "categoria", "pagamento", "valor", "tipo", "origem", "criado_em", "atualizado_em", "excluido", "cartao", "parcela", "compra_id"],
     "Categorias": ["id", "nome", "tipo", "meta_mensal", "ordem", "atualizado_em", "excluido"],
     "Config": ["chave", "valor"],
     "Caixa": ["id", "criado_em", "origem", "destino", "texto", "imagem_id", "status", "rascunhos", "cerebro", "erro", "atualizado_em"],
